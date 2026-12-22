@@ -1,15 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Static generator for github.io/Portfolio — same design as the original single page,
-now with one page per role. Content comes from /home/user/cv/data.py (reference-CV facts only)."""
-import html, os, re, shutil, sys
-sys.path.insert(0, "/home/user/cv")
+"""Static generator for github.io/Portfolio: one home page plus one page per role.
+Content comes from data.py next to this file. Usage: python3 tools/gen.py <site root>"""
+import html, os, sys
 import data as D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
 P_ = D.PERSON
 EMAIL = P_["email"]
-PHONE = P_["phones"][0]
+PHONE = P_["phone"]
 PHONE_RAW = "+8801895639106"
 WA = "https://wa.me/8801895639106"
 LI = "https://www.linkedin.com/in/azwad-sifat-24986b451/"
@@ -26,11 +25,11 @@ def rich(t):
 
 
 def slug(r):
-    return r["slug"].split("_", 1)[1].lower().replace("_", "-")
+    return r["slug"]
 
 
 def num(r):
-    return r["slug"][:2]
+    return r["num"]
 
 
 # ---------------------------------------------------------------- icons
@@ -40,75 +39,8 @@ ICON_LI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 ICON_WA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2.2 2.3 4.3 4.6 4.8l1.2-1.2 1.7.8-.4 1.6c-3.4.4-7.4-3.3-7.4-7.1l1.6-.4.8 1.7z"/></svg>'
 ICON_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'
 
-# ---------------------------------------------------------------- mini charts (to scale, as on the original)
-
-
-def bars(rows, head=None, big=None):
-    out = ['<div class="cmp">']
-    if head:
-        out.append(f'<div class="cmp-head"><span>{e(head)}</span><b>{e(big or "")}</b></div>')
-    for label, w, val, now in rows:
-        out.append(f'<div class="bar{" now" if now else ""}"><span>{e(label)}</span><span class="track" aria-hidden="true"><i style="width:{w}%"></i></span><span class="val">{e(val)}</span></div>')
-    out.append("</div>")
-    return "".join(out)
-
-
 def chips(items):
     return "".join(f'<span class="chip">{e(i)}</span>' for i in items)
-
-
-KPI_VIZ = {
-    "spend": f'<div class="viz chips">{chips(["Meta", "TikTok", "Google"])}</div>',
-    "rev": '<div class="viz">' + bars([("Start", 2.9, "$200K", 0), ("Now", 100, "$7M+", 1)]) + "</div>",
-    "roas": '<div class="viz">' + bars([("Spend", 25, "$250K", 0), ("Revenue", 100, "$1M+", 1)]) + "</div>",
-    "cac": '<div class="viz">' + bars([("Before", 100, "100", 0), ("After", 75, "75", 1)]) + "</div>",
-    "cvr": '<div class="viz">' + bars([("Before", 76.9, "100", 0), ("After", 100, "130", 1)]) + "</div>",
-    "tiktok": '<div class="viz"><div class="cmp"><div class="cmp-head"><span>Share of revenue at launch</span><b>15%</b></div><div class="share" aria-hidden="true"><i style="width:15%"></i></div></div></div>',
-    "deal": '<div class="viz">' + bars([("Before", 65.8, "2.5x", 0), ("After", 100, "3.8x", 1)]) + "</div>",
-    "demos": '<div class="viz">' + bars([("Before", 71.4, "100", 0), ("After", 100, "140", 1)]) + "</div>",
-    "errors": '<div class="viz">' + bars([("Before", 100, "100", 0), ("After", 10, "10", 1)]) + "</div>",
-    "blog": '<div class="viz">' + bars([("Before", 10, "100", 0), ("After", 100, "1,000", 1)]) + "</div>",
-    "hours": f'<div class="viz chips">{chips(["HubSpot", "Zapier", "Calendly"])}</div>',
-}
-
-
-def kpi(key):
-    v, label, note = D.M[key]
-    label = label[0].upper() + label[1:]
-    note = note[0].upper() + note[1:]
-    return (f'<article class="tile kpi"><div class="num">{e(v)}</div><div class="what">{e(label)}</div>'
-            f'<div class="sub">{e(note)}</div>{KPI_VIZ[key]}</article>')
-
-
-SQUARES = '<div class="squares" aria-hidden="true">' + '<i class="start"></i>' * 2 + "<i></i>" * 8 + '</div><div class="legend"><span class="start">at start</span><span>added</span></div>'
-
-CASES = {
-    "ab": ("Creative testing", "Meta Ads A/B testing framework", "A repeatable test loop across creatives, audiences and placements.",
-           bars([("Before", 100, "", 0), ("After", 75, "", 1)], "Customer acquisition cost", "−25%")
-           + bars([("Before", 76.9, "", 0), ("After", 100, "", 1)], "Conversion rate", "+30%")),
-    "tiktok": ("New channel launch", "TikTok Ads, from $0 to $50K a month", "Opened TikTok as a new paid channel and scaled it to $50K in monthly revenue.",
-               '<div class="cmp"><div class="cmp-head"><span>Share of revenue at launch</span><b>15%</b></div><div class="share" aria-hidden="true"><i style="width:15%"></i></div></div>'
-               + bars([("Insta", 100, "", 0), ("TikTok", 70, "", 1)], "CAC vs Instagram", "−30%")),
-    "deal": ("Media deals", "Google Ads bulk-buy negotiation", "Negotiated better terms on a bulk media buy with the Google Ads team.",
-             bars([("Before", 65.8, "2.5x", 0), ("After", 100, "3.8x", 1)], "ROAS", "2.5x → 3.8x")
-             + bars([("Before", 100, "", 0), ("After", 85, "", 1)], "Cost per click", "−15%")),
-    "funnel": ("Sales-led funnel", "Lead nurturing workflow", "Automated follow-up for the sales-led demo funnel, with demos tracked to closed-won revenue in the CRM.",
-               bars([("Before", 71.4, "", 0), ("After", 100, "", 1)], "Demo bookings", "+40%")
-               + '<div class="cmp"><div class="cmp-head"><span>Team time saved</span><b>10+ hrs/week</b></div></div>'),
-    "playbook": ("SOPs &amp; playbooks", "Paid Ads Team Playbook", "Documented how the team sets up and launches every campaign.",
-                 bars([("Before", 100, "", 0), ("After", 10, "", 1)], "Campaign setup errors", "−90%")
-                 + '<div class="cmp"><div class="cmp-head"><span>New-hire onboarding</span><b>3 days</b></div></div>'),
-    "content": ("Content &amp; SEO", "Content team scale-up", "Grew the content and SEO team to build top-of-funnel demand. Output rose 300%.",
-                '<div class="cmp"><div class="cmp-head"><span>Writers</span><b>2 → 10</b></div>' + SQUARES + "</div>"
-                + bars([("Before", 10, "", 0), ("After", 100, "", 1)], "Blog traffic", "+900%")),
-}
-
-
-def case(key):
-    tag, title, desc, viz = CASES[key]
-    tools = D.P[key][3]
-    return (f'<article class="tile case"><span class="eyebrow">{tag}</span><h3>{e(title)}</h3>'
-            f'<p class="desc">{e(desc)}</p><div class="viz">{viz}</div><p class="tools">{e(tools)}</p></article>')
 
 
 # ---------------------------------------------------------------- shared blocks
@@ -207,17 +139,10 @@ def tail(root):
     return f'<script src="{root}assets/site.js" defer></script>\n</body>\n</html>\n'
 
 
-def job_card(groups=None, simple=None):
-    j = D.JOB
-    top = (f'<div class="role-top"><h3>{e(j["title"])}</h3><span class="when">{e(j["dates"])}</span></div>'
-           f'<p class="role-org">{e(j["company"])} <span>· {e(j["where"])}</span></p>'
-           f'<div class="chips">{chips(["Gemini AI subscriptions", "YouTube Premium", "YouTube ads"])}</div>')
-    if simple:
-        body = '<ul class="ticks">' + "".join(f"<li>{rich(x)}</li>" for x in simple) + "</ul>"
-    else:
-        body = "".join(f'<h4 class="grp">{e(t)}</h4><ul class="ticks">' + "".join(f"<li>{rich(D.B[k])}</li>" for k in ks) + "</ul>"
-                       for t, ks in groups)
-    return f'<article class="tile role">{top}{body}</article>'
+def capabilities_card(groups):
+    body = "".join(f'<h4 class="grp">{e(t)}</h4><ul class="ticks">' + "".join(f"<li>{rich(x)}</li>" for x in items) + "</ul>"
+                   for t, items in groups)
+    return f'<article class="tile role"><h3>Capabilities</h3>{body}</article>'
 
 
 def skills_block(core, extra_left=""):
@@ -238,11 +163,9 @@ def skills_block(core, extra_left=""):
 
 
 def role_pick(r, root):
-    v, label, _ = D.M[r["metrics_cv"][0]]
     return (f'<a class="tile pick" style="--acc:{THEMES[num(r)][1]}" href="{root}roles/{slug(r)}/">'
             f'<span class="pick-n">{num(r)}</span>'
-            f'<span class="pick-body"><h3>{e(r["role"])}</h3><span class="pick-sub">{e(r["sub"].replace("  |  ", " · "))}</span>'
-            f'<span class="pick-proof"><b>{e(v)}</b> {e(label)}</span></span>'
+            f'<span class="pick-body"><h3>{e(r["role"])}</h3><span class="pick-sub">{e(r["sub"])}</span></span>'
             f'<span class="pick-go" aria-hidden="true">→</span></a>')
 
 
@@ -287,64 +210,46 @@ def theme_css(key):
 
 def home():
     root = ""
-    pitch = ("I write the ads and buy the media. At Google I manage <b>$5M a year</b> in paid media across Meta, TikTok and Google, "
-             "and grew annual revenue from $200K to <b>over $7M</b>. Pick the role you're hiring for and see the proof that matters to it.")
+    pitch = ("I write the ads and read the numbers. I'm trained in <b>paid media, direct-response copy, email, funnels and sales</b>. "
+             "Pick the role you're hiring for and see what I bring to it.")
     ctas = ('<a class="btn primary" href="#roles">See roles</a>'
             f'<a class="btn" href="#contact">{ICON_MAIL}Contact me</a>')
     out = head(f'{P_["name"]} · Marketer & Copywriter',
-               "Azwad Sifat: marketer and copywriter at Google. $5M a year in paid media, annual revenue grown from $200K to $7M+. One page per role.",
+               "Azwad Sifat: marketer and copywriter trained in paid media, direct-response copy, email, funnels and sales. One page per role.",
                root, BASE)
-    out += hero(["Marketer & Copywriter", "Google"], pitch, ctas)
+    out += hero(["Marketer & Copywriter"], pitch, ctas)
     out += "<main>\n"
-    out += sec("results", "Results", "What I've delivered at Google",
-               '<div class="results">' + "".join(kpi(k) for k in ["spend", "rev", "roas", "cac"]) + "</div>")
     out += sec("roles", "Roles", "What are you hiring for?",
                '<div class="picker">' + "".join(role_pick(r, root) for r in D.ROLES) + "</div>",
-               "Each page leads with the numbers, projects and training that matter for that role. Same facts, same job, different emphasis.")
-    out += sec("work", "Selected work", "Six projects, measured before and after",
-               '<div class="work">' + "".join(case(k) for k in ["ab", "tiktok", "deal", "funnel", "playbook", "content"]) + "</div>",
-               'Bars are drawn to scale. Where a project changed a rate, "before" is set to 100.')
-    about = f'''<div class="about-grid">
-  <p class="bio">I work both sides of growth. As a copywriter I write the <b>hooks, angles and scripts</b>. As a performance marketer I read the numbers (<b>CPA, ROAS, CAC/LTV and cohort retention</b>) to decide what to scale, fix or cut. I've launched channels from zero, negotiated media deals, and built the playbooks and automations that help a team scale.</p>
-  {job_card(simple=[D.B["spend"], D.B["analytics"], D.B["copy"]])}
-</div>
+               "Each page leads with the skills, methods and training that matter for that role.")
+    about = '''<p class="bio">I work both sides of growth. As a copywriter I write the <b>hooks, angles and scripts</b>. As a performance marketer I read the numbers (<b>CPA, ROAS, CAC/LTV and cohort retention</b>) to decide what to scale, fix or cut.</p>
 <h3 class="sub-h">How I measure each funnel</h3>
 <p class="sub-p">Each funnel is judged on its own metric, so pipeline and content numbers never get mixed into subscription results.</p>
 <div class="funnels">
-  <article class="tile funnel"><h4>Self-serve subscriptions</h4><dl class="kv"><dt>Channels</dt><dd>Meta, TikTok, Google</dd></dl><dl class="kv"><dt>Judged on</dt><dd>Subscriptions, CAC and ROAS</dd></dl><dl class="kv"><dt>Result</dt><dd class="res">$7M+ annual revenue</dd></dl></article>
-  <article class="tile funnel"><h4>Sales-led demos</h4><dl class="kv"><dt>Tools</dt><dd>HubSpot, Zapier, Calendly</dd></dl><dl class="kv"><dt>Judged on</dt><dd>Pipeline tied to closed-won revenue</dd></dl><dl class="kv"><dt>Result</dt><dd class="res">Demo bookings +40%</dd></dl></article>
-  <article class="tile funnel"><h4>Content &amp; SEO</h4><dl class="kv"><dt>Tools</dt><dd>Ahrefs, Trello, Grammarly</dd></dl><dl class="kv"><dt>Judged on</dt><dd>Blog-to-conversion rate: sign-ups, trials, demos</dd></dl><dl class="kv"><dt>Result</dt><dd class="res">Blog traffic +900%</dd></dl></article>
-</div>
-<h3 class="sub-h">What I bring to a growth team</h3>
-<div class="fit">
-  <article class="tile"><h4>AI subscription experience</h4><p>I've acquired paying users for Gemini AI subscriptions and YouTube Premium.</p></article>
-  <article class="tile"><h4>Spend at scale</h4><p>$5M a year, $400K+ a month, with full ownership of results.</p></article>
-  <article class="tile"><h4>New channels from zero</h4><p>Took TikTok to 15% of revenue at launch, with a CAC 30% below Instagram.</p></article>
-  <article class="tile"><h4>Copy and numbers in one hire</h4><p>I write the creative the budget is buying, then judge it on CAC and ROAS.</p></article>
+  <article class="tile funnel"><h4>Self-serve subscriptions</h4><dl class="kv"><dt>Channels</dt><dd>Meta, TikTok, Google</dd></dl><dl class="kv"><dt>Judged on</dt><dd>Subscriptions, CAC and ROAS</dd></dl></article>
+  <article class="tile funnel"><h4>Sales-led demos</h4><dl class="kv"><dt>Tools</dt><dd>HubSpot, Zapier, Calendly</dd></dl><dl class="kv"><dt>Judged on</dt><dd>Pipeline tied to closed-won revenue</dd></dl></article>
+  <article class="tile funnel"><h4>Content &amp; SEO</h4><dl class="kv"><dt>Tools</dt><dd>Ahrefs, Trello, Grammarly</dd></dl><dl class="kv"><dt>Judged on</dt><dd>Blog-to-conversion rate: sign-ups, trials, demos</dd></dl></article>
 </div>'''
     out += sec("about", "About", "I write the ads and read the numbers", about)
     core = ["Paid acquisition & UA", "Campaign scaling", "Creative testing", "Creative briefs & copywriting", "CPA, ROAS, CAC/LTV",
             "Cohort & retention analysis", "Landing page & funnel CRO", "Media buying & negotiation", "Automation & SOPs", "Subscription growth"]
     out += sec("skills", "Skills &amp; tools", "Channels, tools and certifications", skills_block(core))
     out += contact_block("I'm open to remote marketing, copywriting and growth roles, in any time zone.",
-                         "Marketer &amp; Copywriter · Google")
+                         "Marketer &amp; Copywriter")
     out += "</main>\n"
     out += dock(f'<a class="dock-cv" href="mailto:{EMAIL}">{ICON_MAIL}Email</a>',
-                [("roles", "Roles"), ("work", "Work"), ("about", "About"), ("contact", "Contact")])
+                [("roles", "Roles"), ("about", "About"), ("contact", "Contact")])
     out += tail(root)
     return out
 
 
 def why_tile(w):
-    m = re.match(r"<b>(.*?):?</b>:?\s*(.*)", w)
-    t, rest = (m.group(1).rstrip(":"), m.group(2)) if m else ("", w)
-    rest = rest[0].upper() + rest[1:] if rest else rest
-    return f'<article class="tile"><h4>{rich(t)}</h4><p>{rich(rest)}</p></article>'
+    return f'<article class="tile"><p>{e(w)}</p></article>'
 
 
 def training_tile(k):
-    title, meta, topics = D.T[k]
-    return (f'<article class="tile funnel"><span class="eyebrow">{e(meta)}</span><h4>{e(title)}</h4>'
+    meta, topics = D.TRAINING[k]
+    return (f'<article class="tile funnel"><span class="eyebrow">{e(meta)}</span><h4>{e(k)}</h4>'
             f'<dl class="kv"><dt>Covers</dt><dd>{e(topics)}</dd></dl></article>')
 
 
@@ -353,27 +258,20 @@ def role_page(r):
     parts = [p.strip() for p in r["title"].split("·")]
     ctas = (f'<a class="btn primary" href="#contact">Contact me</a>'
             f'<a class="btn" href="{WA}" target="_blank" rel="noopener">{ICON_WA}WhatsApp</a>')
-    out = head(f'{P_["name"]} · {r["role"]}', re.sub("<.*?>", "", r["summary_r"]), root, f"{BASE}roles/{slug(r)}/", num(r))
-    out += hero(parts, rich(r["summary_r"]), ctas)
+    out = head(f'{P_["name"]} · {r["role"]}', r["summary"], root, f"{BASE}roles/{slug(r)}/", num(r))
+    out += hero(parts, e(r["summary"]), ctas)
     out += "<main>\n"
-    out += sec("results", "Results", "The numbers that matter for this role",
-               '<div class="results six">' + "".join(kpi(k) for k in r["metrics_cv"]) + "</div>",
-               e(r["sub"].replace("  |  ", " · ")))
-    n = len(r["projects"])
-    out += sec("work", "Selected work", f'{["Zero","One","Two","Three","Four","Five","Six"][n]} projects, measured before and after',
-               '<div class="work two">' + "".join(case(k) for k in r["projects"]) + "</div>",
-               'Bars are drawn to scale. Where a project changed a rate, "before" is set to 100.')
-    bio = "".join(f'<p class="bio">{rich(p)}</p>' for p in r["summary_cv"])
+    bio = "".join(f'<p class="bio">{e(p)}</p>' for p in r["bio"])
     edge = (f'<article class="tile edge"><span class="eyebrow">Analytical edge</span>'
-            f'<p>{e(D.TRADING)}</p></article>')
+            f'<p>{e(D.EDGE)}</p></article>')
     about = f'''<div class="about-grid">
   <div class="bio-col">{bio}</div>
-  {job_card(groups=r["groups"])}
+  {capabilities_card(r["groups"])}
 </div>
 <h3 class="sub-h">Why I fit this role</h3>
-<div class="fit">{"".join(why_tile(w) for w in r["why"])}</div>
+<div class="funnels">{"".join(why_tile(w) for w in r["why"])}</div>
 <h3 class="sub-h">Professional training</h3>
-<p class="sub-p">Structured programs I've completed alongside the day job, picked for this role.</p>
+<p class="sub-p">Structured programs I've studied, picked for this role.</p>
 <div class="funnels">{"".join(training_tile(k) for k in r["training"])}{edge}</div>'''
     out += sec("about", "About", e(r["role"]), about)
     out += sec("skills", "Skills &amp; tools", "Skills, tools and certifications", skills_block(r["skills"]))
@@ -383,7 +281,7 @@ def role_page(r):
     out += contact_block(f"I'm open to remote {e(r['role'])} roles, in any time zone.", e(r["title"]), extra)
     out += "</main>\n"
     out += dock(f'<a class="dock-cv" href="{root}">{ICON_BACK}All roles</a>',
-                [("work", "Work"), ("about", "About"), ("skills", "Skills"), ("contact", "Contact")])
+                [("about", "About"), ("skills", "Skills"), ("contact", "Contact")])
     out += tail(root)
     return out
 

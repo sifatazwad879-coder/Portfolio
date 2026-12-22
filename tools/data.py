@@ -1,0 +1,417 @@
+# -*- coding: utf-8 -*-
+"""Site content. Skills, methods and training only: no employer, result or metric claims."""
+
+PERSON = {'name': 'Azwad Sifat',
+ 'location': 'Chattogram, Bangladesh',
+ 'email': 'sifatazwad789@gmail.com',
+ 'phone': '+880 1895-639106',
+ 'linkedin': 'linkedin.com/in/azwad-sifat-24986b451'}
+
+ROLES = [{'num': '01',
+  'slug': 'performance-marketer-media-buyer',
+  'role': 'Performance Marketer / Media Buyer',
+  'title': 'Performance Marketer · Media Buyer',
+  'sub': 'Meta · TikTok · Google',
+  'summary': 'Performance marketer trained to buy media the way a finance team would judge it: every budget starts from unit '
+             'economics, a break-even ROAS and a CAC target, and every campaign is judged on blended MER, not platform '
+             'screenshots.',
+  'bio': ['I build accounts on Meta, TikTok and Google from the ground up: Business Manager and pixel set-up, Conversion API, '
+          'campaign structure by objective, creative testing and step-by-step scaling. Because I also write copy and brief '
+          'creative, the ads and the buying work as one system.'],
+  'groups': [('Account set-up & tracking',
+              ['<b>Set up Meta Business Manager, ad accounts and pixels</b>, verify the business and follow ad policy to keep '
+               'accounts safe from bans.',
+               '<b>Implement Conversion API and custom events</b> so every purchase, lead and booking is tracked, including CAPI '
+               'automation through GoHighLevel.',
+               '<b>Add third-party attribution</b> (Triple Whale, Hyros) where native platform reporting is unreliable, such as '
+               'on TikTok.']),
+             ('Campaigns & scaling',
+              ['<b>Structure campaigns by objective</b>: Sales for e-commerce, lead forms for local businesses, branded search '
+               'and Performance Max on Google.',
+               '<b>Run creative testing</b> and read the funnel (CTR, CPC, ATC, checkout, purchase) to find where performance '
+               'breaks.',
+               '<b>Scale winners</b> horizontally with new audiences and vertically with budget, keeping new tests on low '
+               'budgets.']),
+             ('Profit & measurement',
+              ['<b>Set targets from unit economics</b>: AOV, COGS, fees and shipping give break-even ROAS, CAC and target CPL '
+               'before any spend.',
+               '<b>Track blended MER daily</b> against projections and audit profit at each spend level, not just platform '
+               'ROAS.'])],
+  'why': ['Sets targets from the P&L, not from platform ROAS.',
+          'Builds tracking before spending a dollar.',
+          'Writes and briefs the creative the algorithm needs.'],
+  'training': ['Paid Ads & Ad Architecture', 'Direct-Response Copywriting'],
+  'skills': ['Paid acquisition & UA',
+             'Campaign scaling & budget pacing',
+             'Creative testing: hooks, angles, formats',
+             'CPA · ROAS · CAC/LTV',
+             'Cohort & retention analysis',
+             'Conversion API & event tracking',
+             'Account structure & naming',
+             'Media buying & negotiation',
+             'Landing page & funnel CRO',
+             'Unit economics · MER · ROAS targets']},
+ {'num': '02',
+  'slug': 'direct-response-copywriter',
+  'role': 'Direct-Response Copywriter',
+  'title': 'Direct-Response Copywriter',
+  'sub': 'Ads · VSLs · Long-form · Email · Copy judged by revenue, not opinions',
+  'summary': 'Direct-response copywriter who treats every promotion like a case put to a jury: one Big Idea, evidence that '
+             'builds belief step by step, and an offer that feels like the only logical conclusion.',
+  'bio': ["I start with research, not a blank page: the external, internal and philosophical layers of the prospect's problem, "
+          'their level of awareness, and the beliefs the copy must shift. Because I also understand media buying, my hooks and '
+          'angles are written to be tested.'],
+  'groups': [('Research & strategy',
+              ["<b>Research before writing</b>: reviews, forums and AI-assisted prompts to uncover the prospect's deepest fears "
+               'and desires.',
+               '<b>Map the 3 layers of problems</b> and the pyramid of beliefs, then decide which beliefs the copy must move.',
+               "<b>Build one Big Idea</b> per promotion and choose the lead from the prospect's level of awareness."]),
+             ('Writing',
+              ['<b>Write long-form and VSL copy</b> as the primary conversion asset, using proven structures such as PWAS.',
+               '<b>Script Facebook and YouTube ads</b>: a hook in the first 5 seconds, then problem, solution and call to '
+               'action.',
+               '<b>Write landing pages</b> (headline, subheadline, visual, CTA) and offers that make the pitch feel natural.']),
+             ('Email & editing',
+              ['<b>Build email machines</b>: weekly relationship emails plus promotional angles, with subject lines that earn '
+               'the open.',
+               '<b>Edit with post-draft filters</b>: AIDA, specific and concrete claims, and pleasure-vs-fear checks.'])],
+  'why': ['Full method from research to post-draft filters.',
+          'Speaks media buyer: hooks and angles built to be tested.',
+          'Turns research into specific, concrete claims.'],
+  'training': ['Direct-Response Copywriting', 'Paid Ads & Ad Architecture'],
+  'skills': ['Big Idea & angle development',
+             'Hooks, leads & headlines',
+             'VSL & long-form sales letters',
+             'Facebook, TikTok & YouTube ad scripts',
+             'Offer structuring',
+             'Email sequences & subject lines',
+             'Customer research & awareness levels',
+             'Post-draft editing filters',
+             'A/B testing copy',
+             'Creative briefs for designers & editors']},
+ {'num': '03',
+  'slug': 'email-marketing-retention-specialist',
+  'role': 'Email Marketing & Retention Specialist',
+  'title': 'Email Marketing & Retention Specialist',
+  'sub': 'Lifecycle · Nurture automation · Subscription retention',
+  'summary': 'Email and retention specialist trained in both the copy and the systems: automated flows that catch visitors who '
+             "don't buy, weekly emails that build a relationship, and promotional angles that sell without burning the list.",
+  'bio': ['I set up the tool to fit the business (Klaviyo for e-commerce, ActiveCampaign for education and services), write the '
+          'subject lines and bodies myself, and add SMS where it lifts conversion. Retention is tied back to blended MER, '
+          'because repeat revenue is what lowers the real cost of acquisition.'],
+  'groups': [('Systems',
+              ['<b>Choose and set up the email tool</b> by business type: Klaviyo for e-commerce, ActiveCampaign for product and '
+               'education businesses.',
+               '<b>Build automated flows</b> (welcome, abandoned cart, post-purchase) and SMS flows with SMS Bump on Shopify.',
+               '<b>Grow the list</b> with sign-up forms, waitlists and newsletters, including affiliate newsletter strategies.']),
+             ('Copy',
+              ['<b>Write subject lines</b> that earn the open, then emails built on one clear angle and call to action.',
+               "<b>Run a non-linear email machine</b>: value, story and promotional emails mixed so the list doesn't learn the "
+               'pattern.',
+               '<b>Create fresh angles with AI</b> while keeping the voice consistent and specific.']),
+             ('Retention',
+              ['<b>Add post-purchase and in-offer upsells</b> to lift profit per order.',
+               '<b>Protect the customer experience</b>: honest shipping times, clear notifications and under-promise, '
+               'over-deliver.'])],
+  'why': ['Writes the copy and builds the flows.',
+          'Ties retention to blended MER and CAC.',
+          'Knows e-commerce and info-product email.'],
+  'training': ['Direct-Response Copywriting', 'Paid Ads & Ad Architecture'],
+  'skills': ['Welcome & nurture sequences',
+             'Behavioral triggers & segmentation',
+             'Subject lines & email copy',
+             'Lead scoring & demo funnels',
+             'Cohort & retention analysis',
+             'CAC/LTV modelling',
+             'A/B testing',
+             'List health & deliverability basics',
+             'CRM workflows (HubSpot)',
+             'Revenue attribution to closed-won']},
+ {'num': '04',
+  'slug': 'high-ticket-sales-closer',
+  'role': 'High-Ticket Sales Closer',
+  'title': 'High-Ticket Sales Closer',
+  'sub': 'Discovery-led selling · Negotiation · Revenue ownership',
+  'summary': 'High-ticket closer trained in a full call process: set the agenda and the frame, run discovery deep enough that '
+             'the prospect says the problem out loud, transition cleanly, pitch to what they told me, and close.',
+  'bio': ['I treat objections as information: I separate complaints from objections and logistics from uncertainty, then use '
+          'looping, chunking down and tying down to resolve them. Tonality, cadence and silence are tools I practise on purpose, '
+          'and every call is logged so the pipeline stays honest.'],
+  'groups': [('The call',
+              ['<b>Open with authority</b>: a strong first impression, then the agenda and the frame so the prospect knows how '
+               'the call runs.',
+               "<b>Run discovery</b> that uncovers the goal, what they've tried, why change now, commitment and resources.",
+               '<b>Transition into a pitch</b> built only from what the prospect said, then close with a clear next step.']),
+             ('Objections',
+              ['<b>Tell complaints from objections</b>, and logistical objections from uncertainty-based ones.',
+               '<b>Handle objections</b> by looping back to their goals, chunking down to the real concern and tying down '
+               'agreement.',
+               '<b>Avoid objections early</b> by setting high, honest expectations before the pitch.']),
+             ('Discipline',
+              ['<b>Use tonality, cadence and silence</b> deliberately, and keep an optimal, distraction-free sales environment.',
+               '<b>Keep pre- and post-game rituals</b>: prepare each call, review recordings and log every outcome in the '
+               'CRM.'])],
+  'why': ['Full call process from agenda to close.',
+          'Understands the ads and funnel behind the lead.',
+          'Logs everything so the pipeline stays honest.'],
+  'training': ['High-Ticket Sales', 'Appointment Setting', 'Personal Brand & Networking'],
+  'skills': ['Discovery & pain-finding questions',
+             'Agenda setting & call frame',
+             'Tonality, cadence & strategic silence',
+             'Objection types & handling',
+             'Closing & next-step commitment',
+             'Negotiation (media & commercial terms)',
+             'Buyer psychology & persuasion',
+             'CRM hygiene & pipeline tracking',
+             'Offer & value articulation',
+             'Fluent English, any time zone']},
+ {'num': '05',
+  'slug': 'appointment-setter-sdr',
+  'role': 'Appointment Setter / SDR',
+  'title': 'Appointment Setter · SDR',
+  'sub': 'Qualification · Outreach · DM & phone setting · Calendar fill',
+  'summary': "Appointment setter trained to fill a closer's calendar with calls worth taking. I qualify the prospect, assess "
+             'their fit for the offer and verify they can invest before anything is booked.',
+  'bio': ['I set by DM and by phone, on behalf of a business or a creator, with real conversations instead of scripts that read '
+          'like bots. I expect volume (hundreds of messages before the first client) and track every lead so the closer walks '
+          'into each call informed.'],
+  'groups': [('Qualification',
+              ["<b>Follow the setter's three steps</b>: qualify the prospect, assess fit for the offer and verify investment "
+               'capability.',
+               "<b>Ask the five framework questions</b>: their goal, what they've done alone, why change now, commitment and "
+               'resources to invest.']),
+             ('Outreach',
+              ['<b>Manage DMs</b> for influencers or businesses with real, conversational replies that move leads to a booked '
+               'call.',
+               '<b>Set by phone</b> with a framework that adapts to almost any offer.',
+               '<b>Do outreach at volume</b>: build lead lists, send messages, follow up, and expect 500–1,000 messages before '
+               'results.']),
+             ('Pipeline',
+              ['<b>Track lead-to-qualified, show-up and close rates</b> against target CPL and CAC.',
+               "<b>Hand over clean notes</b> so the closer knows the prospect's goal, pain and budget before the call."])],
+  'why': ['Qualifies hard so closers get real calls.',
+          'Knows the funnel math: CPL, show-up and close rates.',
+          'Comfortable with outreach volume.'],
+  'training': ['Appointment Setting', 'High-Ticket Sales', 'Personal Brand & Networking'],
+  'skills': ['Lead qualification (intent · fit · budget)',
+             'DM setting (Instagram, LinkedIn)',
+             'Phone-setting framework',
+             'Cold & warm outreach sequences',
+             'Setting expectations before the call',
+             'Objection handling basics',
+             'CRM & calendar management',
+             'Follow-up cadences',
+             'Persuasive short-form copy',
+             'High-volume, organized execution']},
+ {'num': '06',
+  'slug': 'ugc-affiliate-marketing-manager',
+  'role': 'UGC & Affiliate Marketing Manager',
+  'title': 'UGC & Affiliate Marketing Manager',
+  'sub': 'Creator content · Affiliate programs · TikTok-first growth',
+  'summary': 'UGC and affiliate marketing manager trained on both sides of the deal: sourcing creators and briefing UGC for '
+             'brands, and running affiliate content that converts attention into revenue.',
+  'bio': ['I build creator networks, write UGC briefs that get usable footage the first time, and pick the right partnership '
+          'type for each creator. On the affiliate side I know faceless content, clip sourcing, storytelling in the edit, '
+          'newsletters and SEO, so I can judge which partners will actually sell.'],
+  'groups': [('UGC & creators',
+              ['<b>Source UGC</b> free and paid: TikTok Creator Marketplace, Backstage and direct creator outreach.',
+               '<b>Build a creator network</b> and write UGC briefs with the hook, key messages and shots needed.',
+               '<b>Choose partnership types</b> (flat fee, product seeding, commission) and run creator posts as TikTok Spark '
+               'Ads.']),
+             ('Affiliate',
+              ['<b>Pick the right affiliate path and platform</b> for the audience, faced or faceless.',
+               '<b>Produce affiliate content</b>: source and select clips, tell a story in the edit, and grow an X (Twitter) '
+               'account to promote offers.',
+               '<b>Use newsletters, email and SEO</b> to keep earning from the same audience over time.']),
+             ('Performance',
+              ['<b>Recycle and re-edit winning ads</b> with CapCut, testing new hooks on proven concepts.',
+               '<b>Judge creators and affiliates on revenue</b>, not views, using tracking links and attribution.'])],
+  'why': ['Knows both sides: brand UGC and affiliate content.',
+          'Briefs creators for ads, not just posts.',
+          'Measures partners on revenue, not views.'],
+  'training': ['Affiliate & UGC Marketing', 'Paid Ads & Ad Architecture', 'Direct-Response Copywriting'],
+  'skills': ['UGC creative strategy & briefs',
+             'Creator sourcing (TikTok CM, Backstage)',
+             'Spark Ads & whitelisting',
+             'Affiliate program management',
+             'Clip sourcing & selection',
+             'Storytelling video edits (CapCut)',
+             'Hooks & short-form scripts',
+             'Creative testing & fatigue control',
+             'Affiliate & creator attribution',
+             'Commission & unit economics']},
+ {'num': '07',
+  'slug': 'growth-marketing-manager',
+  'role': 'Growth Marketing Manager',
+  'title': 'Growth Marketing Manager',
+  'sub': 'Paid acquisition · Copy · Funnels · Lifecycle',
+  'summary': 'Full-funnel growth marketer trained across the whole system: paid acquisition, the copy and offer, the landing '
+             'page and checkout, email and SMS retention, and the unit economics that decide whether any of it is profitable.',
+  'bio': ['I plan growth from the P&L down: break-even ROAS, CAC and blended MER targets first, then the channel mix, creative '
+          'testing and funnel fixes that hit them. I can write the copy, brief the creative and build the tracking myself, so '
+          'tests ship fast.'],
+  'groups': [('Strategy & economics',
+              ['<b>Model unit economics</b>: AOV, COGS, fees and shipping into break-even ROAS, CAC and target CPL.',
+               '<b>Plan across the marketing ecosystem</b>: paid, organic, retention and CRO, measured on blended MER.']),
+             ('Acquisition & funnel',
+              ['<b>Run paid acquisition</b> on Meta, TikTok and Google, with creative testing and step-by-step scaling.',
+               '<b>Improve the funnel</b>: landing pages, product pages, value-based offers, in-offer and post-purchase upsells.',
+               '<b>Build tracking</b> with pixels, Conversion API, custom events and third-party attribution.']),
+             ('Lifecycle',
+              ["<b>Set up email and SMS flows</b> that recover visitors who don't buy and bring buyers back.",
+               '<b>Use organic and creator content</b> (TikTok organic, UGC) to lower blended acquisition cost.'])],
+  'why': ['Plans growth from the P&L, not vanity metrics.',
+          'Can run, write and measure each channel.',
+          'Ships tests fast without waiting on other teams.'],
+  'training': ['Paid Ads & Ad Architecture', 'Direct-Response Copywriting'],
+  'skills': ['Full-funnel growth strategy',
+             'Paid acquisition & UA',
+             'Experimentation & A/B testing',
+             'Landing page & funnel CRO',
+             'Lifecycle & nurture automation',
+             'Cohort, CAC/LTV & unit economics',
+             'Attribution & tracking setup',
+             'Direct-response copywriting',
+             'Content & SEO',
+             'Team building & SOPs']},
+ {'num': '08',
+  'slug': 'creative-strategist-paid-social',
+  'role': 'Creative Strategist (Paid Social)',
+  'title': 'Creative Strategist · Paid Social',
+  'sub': 'Hooks · Angles · UGC · Iteration · Creative tied to CAC',
+  'summary': 'Creative strategist for paid social trained to start every ad from research: who the persona is, what they fear '
+             'and want, and which angle will stop the scroll. Concepts come before edits.',
+  'bio': ['I turn research into concepts, hooks and scripts, write briefs that editors and UGC creators can execute first time, '
+          'and read results by hook and by angle so the next round of creative is smarter than the last.'],
+  'groups': [('Research & concepts',
+              ['<b>Build concepts in three stages</b>: research, persona development and concept building, revisited as data '
+               'comes in.',
+               '<b>Position the product</b> and pick angles from fears, frustrations and desires uncovered in research.',
+               '<b>Study competitor ads</b> that already work and find the proven concept to improve on.']),
+             ('Creative production',
+              ['<b>Write hooks and scripts</b> that win the first 3–5 seconds, then move through problem, solution and offer.',
+               '<b>Brief editors and UGC creators</b> with the hook, shots, text overlays and call to action.',
+               '<b>Use storytelling in the edit</b> rather than effects for their own sake.']),
+             ('Testing',
+              ['<b>Test by hook and angle</b>, read thumb-stop, CTR and conversion, and iterate on winners.',
+               '<b>Keep creative within policy</b>: no stolen brand content and no unrealistic health or beauty claims.'])],
+  'why': ['Starts every ad from research and a persona.',
+          'Writes the hooks, scripts and briefs.',
+          'Reads results by angle, not by gut.'],
+  'training': ['Direct-Response Copywriting', 'Paid Ads & Ad Architecture', 'Affiliate & UGC Marketing'],
+  'skills': ['Hook, angle & concept ideation',
+             'Creative briefs & storyboards',
+             'UGC & creator direction',
+             'Static, video & Spark Ads',
+             'Customer research: fears & desires',
+             'Testing matrices & iteration',
+             'Creative fatigue diagnosis',
+             'Performance read: CTR, CVR, CAC',
+             'Short-form scripting',
+             'Canva & CapCut production']},
+ {'num': '09',
+  'slug': 'marketing-measurement-attribution-specialist',
+  'role': 'Marketing Measurement & Attribution Specialist',
+  'title': 'Marketing Measurement & Attribution',
+  'sub': 'Tracking · Attribution · Unit economics · SQL & Looker',
+  'summary': 'Measurement and attribution specialist trained to make marketing numbers trustworthy: clean event tracking, '
+             'server-side Conversion API, third-party attribution where platforms over-report, and blended metrics that tie '
+             'spend to real profit.',
+  'bio': ['I think like an econometrician: define the KPIs and target cost metrics first, model unit economics and break-even '
+          'points, track MER daily against projections, and turn the analysis into clear budget decisions.'],
+  'groups': [('Tracking',
+              ['<b>Set up conversion events</b> for e-commerce and local business, with pixel, Conversion API and custom events.',
+               '<b>Automate CAPI</b> from the CRM (GoHighLevel) so offline bookings and sales reach the ad platforms.',
+               '<b>Add third-party tracking</b> (Triple Whale, Hyros, UTMs) where native attribution is unreliable.']),
+             ('Attribution & econometrics',
+              ['<b>Explain attribution models</b> and their blind spots across paid, organic, retention and CRO.',
+               '<b>Define KPIs and target cost metrics</b>: CAC, CPL, CPA, CPATC and target ROAS by campaign type.']),
+             ('Profit & reporting',
+              ['<b>Model unit economics and break-even ROAS</b> with COGS, shipping, fulfilment and card fees.',
+               '<b>Audit profit by spend level</b> and track daily MER against projections in clear reports.'])],
+  'why': ['Builds tracking that holds up.', 'Reports profit, not platform ROAS.', 'Turns analysis into budget decisions.'],
+  'training': ['Paid Ads & Ad Architecture', 'Direct-Response Copywriting'],
+  'skills': ['Pixel & Conversion API setup',
+             'Event & custom-conversion tracking',
+             'Attribution models & MTA',
+             'Incrementality & test design',
+             'Cohort & retention analysis',
+             'CAC/LTV & unit economics',
+             'MER, ROAS targets & target CPL',
+             'SQL · Looker dashboards',
+             'Mobile measurement (AppsFlyer)',
+             'Executive reporting']},
+ {'num': '10',
+  'slug': 'cro-funnel-strategist',
+  'role': 'CRO & Funnel Strategist',
+  'title': 'CRO & Funnel Strategist',
+  'sub': 'Landing pages · Offers · Testing · Full-funnel conversion',
+  'summary': 'CRO and funnel strategist trained to find where a funnel leaks and fix it with copy, offer and page structure, not '
+             'just button colours.',
+  'bio': ['I read the funnel step by step (click, add to cart, checkout, purchase), rebuild landing and product pages around one '
+          'clear message, design value-based offers and upsells, and validate demand with waitlists before anything is built.'],
+  'groups': [('Diagnosis',
+              ['<b>Read the funnel</b> from click to ATC, checkout and purchase to find the biggest leak.',
+               '<b>Audit the store</b> before launch: product pages, policies, menus, payment options and a test purchase.']),
+             ('Pages & offers',
+              ['<b>Rebuild landing pages</b> around headline, subheadline, visual and one call to action.',
+               '<b>Structure product pages</b>: headline, intro, key benefits, visuals, explainer, CTA and trust elements.',
+               '<b>Design value-based offers</b> with bundles and variants that make the main option the obvious choice.']),
+             ('After the click',
+              ['<b>Add in-offer and post-purchase upsells</b> to raise AOV and profit per order.',
+               '<b>Recover non-buyers</b> with email and SMS flows, and test changes one at a time.'])],
+  'why': ['Fixes the message and offer, not just the design.',
+          'Knows the ads and traffic behind the page.',
+          'Measures every test on profit per visitor.'],
+  'training': ['Direct-Response Copywriting', 'Paid Ads & Ad Architecture'],
+  'skills': ['Landing page & funnel CRO',
+             'A/B & multivariate testing',
+             'Offer & value-prop design',
+             'Conversion copywriting',
+             'Funnel-leak diagnosis (GA4, SQL)',
+             'Lead-gen & demo funnels',
+             'Checkout & sign-up flows',
+             'Hypothesis backlogs & roadmaps',
+             'Event tracking & CAPI',
+             'Unit economics']}]
+
+TRAINING = {'Paid Ads & Ad Architecture': ('27 modules + 2 financial models',
+                                'Meta campaign types & optimization, Conversion API & event tracking, TikTok & Spark Ads, Google '
+                                'Ads lead gen, account structure, attribution models, econometrics, unit economics, MER & ROAS '
+                                'targets, profit auditing'),
+ 'Direct-Response Copywriting': ('Pen to Profit · 31 modules',
+                                 'Big Idea, leads, irresistible offers, 3 layers of problems, pyramid of beliefs, long-form & '
+                                 'VSL structure, Facebook & YouTube ads, email machines, post-draft filters, AI-assisted '
+                                 'prospect research'),
+ 'High-Ticket Sales': ('The Million Dollar Process · 25 episodes',
+                       'Discovery, agenda & frame, tonality & cadence, transitions, the irresistible pitch, objection types & '
+                       'handling, closing, the power of silence, authority, comp structures'),
+ 'Appointment Setting': ('The Art of the Deal · 11 modules',
+                         '3-step qualification (intent, fit, investment), DM setting, phone-setting framework, outreach systems, '
+                         'setting expectations, high-ticket offers'),
+ 'Personal Brand & Networking': ('3 modules', 'Life design, personal-brand positioning, networking'),
+ 'Affiliate & UGC Marketing': ('One Man Business · 15 modules',
+                               'Affiliate paths, faceless content, clip sourcing & selection, storytelling in video editing, UGC '
+                               'affiliate content, attention-to-revenue systems')}
+
+EDGE = ('41-module Forex price-action program: market structure, liquidity, multi-timeframe (top-down) analysis, risk & account '
+ 'management. Sharpens how I read noisy data under pressure.')
+
+TOOLS_ALL = {'Tracking & analytics': ['Voluum', 'GA4', 'AppsFlyer', 'Looker', 'SQL'],
+ 'Ad platforms': ['Meta Ads Manager', 'TikTok Ads Manager', 'Google Ads'],
+ 'Creative': ['Canva', 'CapCut'],
+ 'Automation & CRM': ['HubSpot', 'Zapier', 'Calendly'],
+ 'Workflow & content': ['Notion', 'Loom', 'Trello', 'Grammarly', 'Ahrefs']}
+
+CERTS = ['Meta Blueprint Certification', 'Google Ads Certification', 'TikTok Ads Certification']
+
+EDU = 'Southern University Bangladesh'
+
+LANGS = [('English', 'C2 · Fluent'), ('Bengali', 'C2 · Fluent'), ('Hindi', 'A2 · Basic')]
+
+STYLE = ['Clear, fluent communicator in English',
+ 'Full ownership of goals and results',
+ 'Balances execution, planning and strategy',
+ 'Obsessed with speed and iteration',
+ 'Humble and open to feedback']
+
