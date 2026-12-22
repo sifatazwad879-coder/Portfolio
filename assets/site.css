@@ -255,6 +255,15 @@ h4.grp + ul.ticks { margin-top: 10px; }
 .fit h4 b { font-weight: 600; }
 .funnel .eyebrow { font-size: 11px; color: var(--muted); }
 .edge p { font-size: 15px; margin-top: 10px; }
+.edge h4 { margin-top: 10px; }
+@media (min-width: 861px) { .span2 { grid-column: span 2; } .span3 { grid-column: 1 / -1; } }
+.bring .num { font-size: clamp(26px, 2.7vw, 34px); color: var(--mint); }
+.methods { display: grid; gap: 14px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.methods .tile { grid-column: span 2; }
+.methods .tile:nth-child(n+4) { grid-column: span 3; }
+.methods h3 { font-size: 17px; font-weight: 600; }
+.methods p { font-size: 15px; margin-top: 8px; color: var(--ink-2); }
+@media (max-width: 860px) { .methods, .methods .tile, .methods .tile:nth-child(n+4) { grid-template-columns: 1fr; grid-column: auto; } }
 .others { margin-top: 24px; }
 .others .sub-h { margin-top: 56px; }
 .others-list { display: flex; flex-wrap: wrap; gap: 8px; }

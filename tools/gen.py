@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Static generator for github.io/Portfolio: one home page plus one page per role.
 Content comes from data.py next to this file. Usage: python3 tools/gen.py <site root>"""
-import html, os, sys
+import hashlib, html, os, sys
 import data as D
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +22,12 @@ def e(t):
 def rich(t):
     """escape, but keep <b>…</b>"""
     return e(t).replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
+
+
+def asset_v(name):
+    """short hash so browsers fetch the new CSS/JS after a change"""
+    src = open(os.path.join(HERE, name), "rb").read() + open(os.path.abspath(__file__), "rb").read()
+    return hashlib.sha1(src).hexdigest()[:8]
 
 
 def slug(r):
@@ -64,7 +70,7 @@ def head(title, desc, root, canonical, theme="home"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css?v={asset_v("ref.css")}">
 {theme_css(theme)}
 </head>
 <body>
@@ -136,7 +142,7 @@ def dock(cv_html, links):
 
 
 def tail(root):
-    return f'<script src="{root}assets/site.js" defer></script>\n</body>\n</html>\n'
+    return f'<script src="{root}assets/site.js?v={asset_v("ref.js")}" defer></script>\n</body>\n</html>\n'
 
 
 def capabilities_card(groups):
@@ -145,8 +151,28 @@ def capabilities_card(groups):
     return f'<article class="tile role"><h3>Capabilities</h3>{body}</article>'
 
 
-def skills_block(core, extra_left=""):
-    tools = "".join(f'<div><h3>{e(g)}</h3><div class="chips">{chips(ts)}</div></div>' for g, ts in D.TOOLS_ALL.items())
+def bring_block(items):
+    return '<div class="results bring">' + "".join(
+        f'<article class="tile kpi"><div class="num">{e(b)}</div><div class="what">{e(l)}</div><div class="sub">{e(s)}</div></article>'
+        for b, l, s in items) + "</div>"
+
+
+def methods_block(items):
+    return '<div class="methods">' + "".join(f'<article class="tile"><h3>{e(n)}</h3><p>{e(d)}</p></article>' for n, d in items) + "</div>"
+
+
+def training_block(keys):
+    span = 3 - len(keys) % 3
+    tiles = "".join(training_tile(k) for k in keys)
+    return (f'<div class="funnels">{tiles}<article class="tile edge span{span}"><span class="eyebrow">Analytical edge</span>'
+            f'<h4>Market analysis</h4><p>{e(D.EDGE)}</p></article></div>')
+
+
+TRAIN_P = "Studied through <b>Digital Launchpad</b> by Iman Gadzhi, an online training platform for digital marketing, sales and e-commerce."
+
+
+def skills_block(core, tool_groups, extra_left=""):
+    tools = "".join(f'<div><h3>{e(g)}</h3><div class="chips">{chips(ts)}</div></div>' for g, ts in tool_groups)
     langs = "".join(f"<li>{e(n)} <span>{e(l)}</span></li>" for n, l in D.LANGS)
     certs = "".join(f"<li>{e(c)}</li>" for c in D.CERTS)
     style = "".join(f"<li>{e(s)}</li>" for s in D.STYLE)
@@ -185,6 +211,8 @@ THEMES = {
     "08": ("Ultraviolet",      "#c084fc", "#e9d6ff", "#9b5cf6"),
     "09": ("Indigo",           "#818cf8", "#d5d9ff", "#6366f1"),
     "10": ("Coral red",        "#fb7185", "#ffd3da", "#f43f5e"),
+    "11": ("Sunflower",        "#fde047", "#fdf5bd", "#d9b514"),
+    "12": ("Copper",           "#dca27c", "#f3dccb", "#b8734a"),
 }
 
 
@@ -210,35 +238,28 @@ def theme_css(key):
 
 def home():
     root = ""
-    pitch = ("I write the ads and read the numbers. I'm trained in <b>paid media, direct-response copy, email, funnels and sales</b>. "
+    pitch = ("I write the ads and read the numbers. I'm trained in <b>paid media, direct-response copy, email, funnels, sales, e-commerce and no-code</b>. "
              "Pick the role you're hiring for and see what I bring to it.")
     ctas = ('<a class="btn primary" href="#roles">See roles</a>'
             f'<a class="btn" href="#contact">{ICON_MAIL}Contact me</a>')
     out = head(f'{P_["name"]} · Marketer & Copywriter',
-               "Azwad Sifat: marketer and copywriter trained in paid media, direct-response copy, email, funnels and sales. One page per role.",
+               "Azwad Sifat: marketer and copywriter trained in paid media, direct-response copy, email, funnels, sales, e-commerce and no-code. One page per role.",
                root, BASE)
     out += hero(["Marketer & Copywriter"], pitch, ctas)
     out += "<main>\n"
+    out += sec("bring", "What I bring", "Trained across the whole funnel", bring_block(D.HOME_BRING))
     out += sec("roles", "Roles", "What are you hiring for?",
                '<div class="picker">' + "".join(role_pick(r, root) for r in D.ROLES) + "</div>",
                "Each page leads with the skills, methods and training that matter for that role.")
-    about = '''<p class="bio">I work both sides of growth. As a copywriter I write the <b>hooks, angles and scripts</b>. As a performance marketer I read the numbers (<b>CPA, ROAS, CAC/LTV and cohort retention</b>) to decide what to scale, fix or cut.</p>
-<h3 class="sub-h">How I measure each funnel</h3>
-<p class="sub-p">Each funnel is judged on its own metric, so pipeline and content numbers never get mixed into subscription results.</p>
-<div class="funnels">
-  <article class="tile funnel"><h4>Self-serve subscriptions</h4><dl class="kv"><dt>Channels</dt><dd>Meta, TikTok, Google</dd></dl><dl class="kv"><dt>Judged on</dt><dd>Subscriptions, CAC and ROAS</dd></dl></article>
-  <article class="tile funnel"><h4>Sales-led demos</h4><dl class="kv"><dt>Tools</dt><dd>HubSpot, Zapier, Calendly</dd></dl><dl class="kv"><dt>Judged on</dt><dd>Pipeline tied to closed-won revenue</dd></dl></article>
-  <article class="tile funnel"><h4>Content &amp; SEO</h4><dl class="kv"><dt>Tools</dt><dd>Ahrefs, Trello, Grammarly</dd></dl><dl class="kv"><dt>Judged on</dt><dd>Blog-to-conversion rate: sign-ups, trials, demos</dd></dl></article>
-</div>'''
+    about = '''<p class="bio">I work both sides of growth. As a copywriter I write the <b>hooks, angles and scripts</b>. As a performance marketer I read the numbers (<b>CPA, ROAS, CAC/LTV and cohort retention</b>) to decide what to scale, fix or cut.</p>'''
     out += sec("about", "About", "I write the ads and read the numbers", about)
-    core = ["Paid acquisition & UA", "Campaign scaling", "Creative testing", "Creative briefs & copywriting", "CPA, ROAS, CAC/LTV",
-            "Cohort & retention analysis", "Landing page & funnel CRO", "Media buying & negotiation", "Automation & SOPs", "Subscription growth"]
-    out += sec("skills", "Skills &amp; tools", "Channels, tools and certifications", skills_block(core))
-    out += contact_block("I'm open to remote marketing, copywriting and growth roles, in any time zone.",
+    out += sec("training", "Professional training", "Seven programs, one skill set", training_block(D.TRAINING), TRAIN_P)
+    out += sec("skills", "Skills &amp; tools", "Channels, tools and certifications", skills_block(D.HOME_SKILLS, D.TOOLS_ALL))
+    out += contact_block("I'm open to remote marketing, copywriting, sales, e-commerce and no-code roles, in any time zone.",
                          "Marketer &amp; Copywriter")
     out += "</main>\n"
     out += dock(f'<a class="dock-cv" href="mailto:{EMAIL}">{ICON_MAIL}Email</a>',
-                [("roles", "Roles"), ("about", "About"), ("contact", "Contact")])
+                [("roles", "Roles"), ("about", "About"), ("training", "Training"), ("contact", "Contact")])
     out += tail(root)
     return out
 
@@ -248,8 +269,8 @@ def why_tile(w):
 
 
 def training_tile(k):
-    meta, topics = D.TRAINING[k]
-    return (f'<article class="tile funnel"><span class="eyebrow">{e(meta)}</span><h4>{e(k)}</h4>'
+    meta, title, topics = D.TRAINING[k]
+    return (f'<article class="tile funnel"><span class="eyebrow">{e(meta)}</span><h4>{e(title)}</h4>'
             f'<dl class="kv"><dt>Covers</dt><dd>{e(topics)}</dd></dl></article>')
 
 
@@ -262,26 +283,24 @@ def role_page(r):
     out += hero(parts, e(r["summary"]), ctas)
     out += "<main>\n"
     bio = "".join(f'<p class="bio">{e(p)}</p>' for p in r["bio"])
-    edge = (f'<article class="tile edge"><span class="eyebrow">Analytical edge</span>'
-            f'<p>{e(D.EDGE)}</p></article>')
     about = f'''<div class="about-grid">
   <div class="bio-col">{bio}</div>
   {capabilities_card(r["groups"])}
 </div>
 <h3 class="sub-h">Why I fit this role</h3>
-<div class="funnels">{"".join(why_tile(w) for w in r["why"])}</div>
-<h3 class="sub-h">Professional training</h3>
-<p class="sub-p">Structured programs I've studied, picked for this role.</p>
-<div class="funnels">{"".join(training_tile(k) for k in r["training"])}{edge}</div>'''
+<div class="funnels">{"".join(why_tile(w) for w in r["why"])}</div>'''
+    out += sec("bring", "What I bring", "What you get for this role", bring_block(r["bring"]), e(r["sub"]))
     out += sec("about", "About", e(r["role"]), about)
-    out += sec("skills", "Skills &amp; tools", "Skills, tools and certifications", skills_block(r["skills"]))
+    out += sec("methods", "Methods", "Methods and frameworks I use", methods_block(r["methods"]))
+    out += sec("training", "Professional training", "Programs behind this role", training_block(r["training"]), TRAIN_P)
+    out += sec("skills", "Skills &amp; tools", "Skills, tools and certifications", skills_block(r["skills"], r["tools"]))
     others = "".join(f'<a class="chip-link" style="--acc:{THEMES[num(o)][1]}" href="{root}roles/{slug(o)}/"><span>{num(o)}</span>{e(o["role"])}</a>'
                      for o in D.ROLES if o is not r)
     extra = f'<div class="others"><h3 class="sub-h">Hiring for something else?</h3><div class="others-list"><a class="chip-link home" href="{root}">All roles</a>{others}</div></div>'
     out += contact_block(f"I'm open to remote {e(r['role'])} roles, in any time zone.", e(r["title"]), extra)
     out += "</main>\n"
     out += dock(f'<a class="dock-cv" href="{root}">{ICON_BACK}All roles</a>',
-                [("about", "About"), ("skills", "Skills"), ("contact", "Contact")])
+                [("about", "About"), ("methods", "Methods"), ("training", "Training"), ("contact", "Contact")])
     out += tail(root)
     return out
 
@@ -321,6 +340,15 @@ h4.grp + ul.ticks { margin-top: 10px; }
 .fit h4 b { font-weight: 600; }
 .funnel .eyebrow { font-size: 11px; color: var(--muted); }
 .edge p { font-size: 15px; margin-top: 10px; }
+.edge h4 { margin-top: 10px; }
+@media (min-width: 861px) { .span2 { grid-column: span 2; } .span3 { grid-column: 1 / -1; } }
+.bring .num { font-size: clamp(26px, 2.7vw, 34px); color: var(--mint); }
+.methods { display: grid; gap: 14px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.methods .tile { grid-column: span 2; }
+.methods .tile:nth-child(n+4) { grid-column: span 3; }
+.methods h3 { font-size: 17px; font-weight: 600; }
+.methods p { font-size: 15px; margin-top: 8px; color: var(--ink-2); }
+@media (max-width: 860px) { .methods, .methods .tile, .methods .tile:nth-child(n+4) { grid-template-columns: 1fr; grid-column: auto; } }
 .others { margin-top: 24px; }
 .others .sub-h { margin-top: 56px; }
 .others-list { display: flex; flex-wrap: wrap; gap: 8px; }
